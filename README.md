@@ -2,7 +2,7 @@
 
 发现本地 Skill 目录，按需加载操作说明，并保留正文摘要用于追踪。
 
-**Python 3.9+** · [版本 0.1.0](pyproject.toml) · [源码](src/) · [ArcLoom 内核](https://github.com/ArcLoomHQ/arcloom) · [Apache-2.0](LICENSE)
+**Python 3.9+** · [版本 0.1.1](pyproject.toml) · [源码](src/) · [ArcLoom 内核](https://github.com/ArcLoomHQ/arcloom) · [Apache-2.0](LICENSE)
 
 ## 安装
 
@@ -40,6 +40,10 @@ verify
 ```
 
 ## 使用说明
+
+### 控制可用版本
+
+`local_skills(root, approved=["verify"], pins={"verify": digest})` 只挂载指定名称与摘要的技能。正文变化后重新读取会报告 skill_revision_changed。可用 requires-tools 列出必需工具，宿主在模型输入前隐藏缺少依赖的技能。此机制只控制发现，调用权限仍使用 ToolAccess。`adherence(history, name, expected_tools)` 分别报告 not_loaded、loaded_only 和 followed，检查执行顺序，语义正确性仍需独立判分。
 
 `local_skills(directory)` 将本地技能目录注册为加载工具。选中后把正文和 SHA-256 写入工具观察。测试环境可运行 `python examples/demo.py` 查看加载和未加载两种路径。
 
